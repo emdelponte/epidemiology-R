@@ -1,5 +1,29 @@
 #import "@preview/orange-book:0.7.1": book, part, chapter, appendices
 
+// ---------- Title page (folha de rosto), right after the cover ----------
+// Same layout as the FIP 606 book: author on top, title and subtitle in the
+// middle, place and year at the bottom. Passed to orange-book as `copyright`,
+// which it prints on the page after the cover.
+#let r4pd-title-page = page(paper: "a4", margin: (x: 2.5cm, top: 4cm, bottom: 3cm),
+                            header: none, footer: none, numbering: none)[
+  #set text(font: ("Inter", "Segoe UI"), fill: rgb("#24301f"), lang: "en")
+  #set par(justify: false)
+  #align(center)[#text(size: 14pt, weight: "semibold")[Emerson M. Del Ponte]]
+  #v(1fr)
+  #align(center)[
+    #text(size: 30pt, weight: "bold", tracking: -0.01em,
+          par(leading: 0.45em)[R for Plant Disease \ Epidemiology])
+    #v(0.7em)
+    #line(length: 3.2cm, stroke: 2.5pt + rgb("#c9dba0"))
+    #v(0.7em)
+    #text(size: 14pt, fill: rgb("#5f7132"))[Visualize, Describe and Model \ Epidemiological Data in R]
+    #v(1.2em)
+    #text(size: 12pt, fill: rgb("#6f7668"))[Second edition]
+  ]
+  #v(1.3fr)
+  #align(center)[#text(size: 11pt, fill: rgb("#6f7668"))[Viçosa, MG, Brazil \ 2026]]
+]
+
 #show: book.with(
 $if(title)$
   title: [],
@@ -19,6 +43,7 @@ $endif$
   main-color: rgb("#5f7132"),
   cover: image("cover.png", width: 100%, height: 100%, fit: "contain"),
   cover-background: none,
+  copyright: r4pd-title-page,
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
     if logo-info != none { image(logo-info.path, alt: logo-info.at("alt", default: none)) }
