@@ -4,9 +4,22 @@
 #let head-ink = rgb("#24301f")
 #let muted = rgb("#6f7668")
 #let ui-font = ("Inter", "Segoe UI")
+// Running text of the printed book: serif (same pattern as the FIP 606 book).
+// Headings, captions, tables, outline and part pages stay in Inter.
+// Source Serif 4 is bundled in typst/fonts; Georgia is the Windows fallback.
+#let serif-font = ("Source Serif 4", "Georgia")
 #set page(paper: "a4", margin: (x: 2.2cm, y: 2.3cm))
-#set text(font: ui-font, size: 10.5pt, fill: ink, lang: "en")
-#set par(justify: false, leading: 0.7em, spacing: 1.1em, first-line-indent: 0pt)
+#set text(font: serif-font, size: 11pt, fill: ink, lang: "en", hyphenate: true)
+// justified body text with hyphenation; headings, tables, captions,
+// outline and references stay ragged right
+#set par(justify: true, leading: 0.75em, spacing: 1.15em, first-line-indent: 0pt)
+#show heading: set par(justify: false)
+#show table: set par(justify: false)
+#show table: set text(hyphenate: false)
+#show figure.caption: set par(justify: false)
+#show figure.caption: set text(hyphenate: false)
+#show outline: set par(justify: false)
+#show bibliography: set par(justify: false)
 #show raw: set text(font: ("Consolas"), size: 0.88em)
 #show raw.where(block: true): set block(fill: rgb("#f7f7f7"), stroke: 0.6pt + rgb("#e1e1e1"), radius: 5pt, inset: 9pt, width: 100%)
 #show link: set text(fill: rgb("#52662d"))
@@ -30,8 +43,8 @@
 ]
 #show heading.where(level: 3): it => block(above: 1.5em, below: 0.8em, text(size: 13pt, it.body))
 #show heading.where(level: 4): it => block(above: 1.3em, below: 0.6em, text(size: 11.5pt, it.body))
-#show figure.caption: set text(size: 9pt, fill: muted)
-#show table: set text(size: 9pt)
+#show figure.caption: set text(font: ui-font, size: 9pt, fill: muted)
+#show table: set text(font: ui-font, size: 9pt)
 #set table(stroke: (x, y) => if y == 0 { (bottom: 1.2pt + olive) } else { (bottom: 0.5pt + rgb("#e1e1e1")) })
 
 // Part pages: simple title page (replaces the orange-book part page with its mini outline)
